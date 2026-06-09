@@ -24,3 +24,9 @@ out/
 # OS / misc
 .DS_Store
 *.log
+
+# Local secrets — never commit
+.env
+.envrc
+*.pem
+*.crt
