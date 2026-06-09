@@ -19,6 +19,13 @@
     ]]></description>
 
     <change-notes><![CDATA[
+        <h4>0.1.2</h4>
+        <ul>
+            <li>Go to Declaration: builtins/types resolve and open the
+            Ebitengine shader reference; user <code>func</code>/<code>var</code>/<code>const</code>
+            identifiers jump to their declaration in the file.</li>
+            <li>Quick documentation for <code>imageSrcNUnsafeAt</code> builtins.</li>
+        </ul>
         <h4>0.1.0</h4>
         <ul>
             <li>Initial release: highlighting, completion, hover docs, brace
@@ -59,6 +66,9 @@
         <lang.documentationProvider
             language="Kage"
             implementationClass="com.github.zpeg.kage.KageDocumentationProvider"/>
+
+        <gotoDeclarationHandler
+            implementation="com.github.zpeg.kage.KageGotoDeclarationHandler"/>
 
         <colorSettingsPage
             implementation="com.github.zpeg.kage.KageColorSettingsPage"/>

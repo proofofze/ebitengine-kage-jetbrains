@@ -11,7 +11,10 @@ class KageDocumentationProvider : AbstractDocumentationProvider() {
         lookup(element, originalElement)
 
     private fun lookup(element: PsiElement?, originalElement: PsiElement?): String? {
-        val key = originalElement?.text?.takeIf { it.isNotBlank() } ?: element?.text ?: return null
+        val key = (element as? KageBuiltinElement)?.name
+            ?: originalElement?.text?.takeIf { it.isNotBlank() }
+            ?: element?.text
+            ?: return null
         return KageDocs.MAP[key]
     }
 }
